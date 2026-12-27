@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Política de entrega e frete - VIKTORS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <script src="carregamento.js"></script>
+  <script src="script.js" defer></script>
+</head>
+<body class="pagina-conta">
+  <header class="topo">
+    <button class="topo__abrir" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu-principal">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+
+    <nav class="menu topo__menu" id="menu-principal" aria-label="Menu principal">
+      <ul>
+        <li><a href="index.html">Início</a></li>
+        <li><a href="loja.html">Loja</a></li>
+        <li><a href="index.html#colecao">Coleção</a></li>
+        <li><a href="loja.html?categoria=acessorios">Acessórios</a></li>
+        <li><a href="sobre.html">Sobre nós</a></li>
+        <li class="topo__so-celular"><a href="contato.html">Contato</a></li>
+        <li class="topo__so-celular"><a href="conta.html">Minha conta</a></li>
+      </ul>
+    </nav>
+
+    <a class="topo__logo" href="index.html" aria-label="VIKTORS, página inicial"><img src="logo-viktors-branco.svg" alt="" width="196" height="19"></a>
+
+    <div class="topo__acoes">
+      <span class="menu topo__contato"><a href="contato.html">Contato</a></span>
+      <!-- TODO: ligar a busca quando existir -->
+      <a class="topo__icone" href="#" aria-label="Buscar">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5.5 5.5"/></svg>
+      </a>
+      <a class="topo__icone topo__conta" href="conta.html" aria-label="Minha conta">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="7" r="4.4"/><path d="M3.8 21.5v-1a5.6 5.6 0 0 1 5.6-5.6h5.2a5.6 5.6 0 0 1 5.6 5.6v1"/></svg>
+      </a>
+      <a class="topo__icone topo__sacola" href="checkout.html" aria-haspopup="dialog" aria-label="Sacola">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4.6 7.5h14.8l1 12.2a1.8 1.8 0 0 1-1.8 1.9H5.4a1.8 1.8 0 0 1-1.8-1.9ZM8.3 10V6a3.7 3.7 0 0 1 7.4 0v4"/></svg>
+        <span class="topo__qtd" hidden></span>
+      </a>
+    </div>
+  </header>
+
+  <main class="contato politica">
+    <div class="contato__topo">
+      <nav class="contato__caminho" aria-label="Você está em"><a href="index.html">Início</a> / <span aria-current="page">Entrega e frete</span></nav>
+      <h1>Política de entrega e&nbsp;frete</h1>
+      <p>Última atualização: <time datetime="2026-12-27">27 de dezembro de 2026</time></p>
+    </div>
+
+    <!-- TODO: colocar os valores do frete (parte 2) e os prazos de envio e de entrega (parte 3) quando a loja definir.
+         Ao preencher "frete" no checkout.js, o Pix passa a incluir o frete e a parte 2 precisa mudar. -->
+    <article class="politica__texto">
+      <section>
+        <h2>1. Para onde entregamos</h2>
+        <p>Entregamos em todo o Brasil, no endereço que você informa ao finalizar a compra. Confira o CEP, o número e o complemento antes de gerar o Pix.</p>
+      </section>
+      <section>
+        <h2>2. Valor do frete</h2>
+        <p>O frete depende do endereço de entrega. O Pix gerado no site cobre só as peças, e o valor do frete é combinado com você antes do envio.</p>
+        <p>Se não concordar com o valor do frete, você pode cancelar o pedido e receber de volta o que pagou.</p>
+      </section>
+      <section>
+        <h2>3. Prazo de entrega</h2>
+        <p>O prazo depende do seu endereço e é informado junto com o valor do frete, antes do envio. Preparamos o pedido depois de confirmar o pagamento.</p>
+        <p>As camisas personalizadas, da My Melody e da Kuromi, são feitas com a foto que você envia. Por isso, só começamos a produzir depois de receber a foto.</p>
+      </section>
+      <section>
+        <h2>4. Como acompanhar o pedido</h2>
+        <p>Entre em <a href="conta.html#pedidos">Minha conta</a>, no mesmo aparelho e navegador em que você comprou, para ver se o pedido está com o pagamento aprovado, em trânsito ou entregue.</p>
+      </section>
+      <section>
+        <h2>5. Endereço errado ou mudança de endereço</h2>
+        <p>Avise a gente o quanto antes pela <a href="contato.html">página de contato</a>, com o número do pedido. Se o pacote ainda não foi enviado, corrigimos o endereço.</p>
+        <p>Se a encomenda voltar para a loja porque o endereço estava errado ou não havia ninguém para receber, combinamos com você um novo envio.</p>
+      </section>
+      <section>
+        <h2>6. Se a entrega atrasar</h2>
+        <p>Fale com a gente para verificarmos onde está o pacote. Se o pedido não chegar no prazo combinado, você pode escolher entre continuar esperando a entrega, receber outro produto equivalente ou cancelar a compra e receber de volta tudo o que pagou, incluindo o frete.</p>
+      </section>
+      <section>
+        <h2>7. Quando a encomenda chegar</h2>
+        <p>Recomendamos gravar um vídeo abrindo a encomenda e tirar uma foto do produto assim que ele chegar. Envie a foto e o vídeo para a gente logo em seguida.</p>
+        <p>Se o pacote chegar aberto ou danificado, tire fotos antes de abrir e avise a gente. Para devolver ou pedir reembolso, veja a <a href="trocas.html">política de trocas e devoluções</a>.</p>
+      </section>
+      <section>
+        <h2>8. Como falar com a gente</h2>
+        <p>Para tirar dúvidas sobre frete ou entrega, use a <a href="contato.html">página de contato</a>.</p>
+      </section>
+    </article>
+  </main>
+
+  <footer class="rodape">
+    <div class="rodape__conteudo">
+      <img class="rodape__logo rodape__logo--topo" src="logo-viktors.svg" alt="" width="219" height="27">
+
+      <div class="rodape__topo">
+        <section class="rodape__newsletter" aria-labelledby="rodape-newsletter-titulo">
+          <h2 class="rodape__chamada" id="rodape-newsletter-titulo">Saiba antes<br>de todo mundo.</h2>
+          <p class="rodape__apoio">Receba em primeira mão os próximos drops da VIKTORS.</p>
+          <form class="rodape__form" action="#" method="post">
+            <div class="rodape__campo">
+              <input type="email" name="email" placeholder="Seu e-mail" aria-label="Seu e-mail" autocomplete="email" autocapitalize="off" autocorrect="off" spellcheck="false" required>
+            </div>
+            <button type="submit">
+              Assinar
+              <span class="rodape__seta" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M4 16 15 5M6 4.5h9.5V14"/></svg>
+              </span>
+            </button>
+          </form>
+        </section>
+
+        <nav aria-labelledby="rodape-loja-titulo">
+          <h2 class="rodape__titulo" id="rodape-loja-titulo">Loja</h2>
+          <ul class="rodape__lista">
+            <li><a href="loja.html?categoria=jaquetas">Jaquetas</a></li>
+            <li><a href="loja.html?categoria=moletom">Moletom</a></li>
+            <li><a href="loja.html?categoria=regatas">Regatas</a></li>
+            <li><a href="loja.html?categoria=camisas">Camisas</a></li>
+            <li><a href="loja.html?categoria=bermudas">Bermudas</a></li>
+            <li><a href="loja.html?categoria=calcas">Calças</a></li>
+          </ul>
+        </nav>
+
+        <nav aria-labelledby="rodape-ajuda-titulo">
+          <h2 class="rodape__titulo" id="rodape-ajuda-titulo">Ajuda</h2>
+          <ul class="rodape__lista">
+            <li><a href="contato.html#duvidas">Dúvidas frequentes</a></li>
+            <li><a href="conta.html#pedidos">Rastrear pedido</a></li>
+            <li><a href="contato.html">Fale com a gente</a></li>
+            <li><a href="sobre.html">Nossa história</a></li>
+          </ul>
+        </nav>
+
+        <nav aria-labelledby="rodape-politicas-titulo">
+          <h2 class="rodape__titulo" id="rodape-politicas-titulo">Políticas</h2>
+          <ul class="rodape__lista">
+            <li><a href="trocas.html">Trocas e devoluções</a></li>
+            <li><a href="entrega.html">Entrega e frete</a></li>
+            <li><a href="privacidade.html">Privacidade</a></li>
+          </ul>
+        </nav>
+
+        <section class="rodape__atendimento" aria-labelledby="rodape-atendimento-titulo">
+          <h2 class="rodape__titulo" id="rodape-atendimento-titulo">Atendimento</h2>
+          <p class="rodape__horario">Segunda a sexta, das 9h às 18h</p>
+          <!-- TODO: trocar "#" pelos links dos perfis da VIKTORS -->
+          <ul class="rodape__redes">
+            <li><a href="#" aria-label="Instagram">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5.5"/><circle cx="12" cy="12" r="4.6"/><circle cx="17.6" cy="6.4" r="1.3" fill="currentColor" stroke="none"/></svg>
+            </a></li>
+            <li><a href="#" aria-label="TikTok">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" aria-hidden="true"><path d="M14 1.5V16a5 5 0 1 1-5-5M14 2c.4 3.6 3 6 7 6.2"/></svg>
+            </a></li>
+            <li><a href="#" aria-label="YouTube">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5 4h14a4 4 0 0 1 4 4v8a4 4 0 0 1-4 4H5a4 4 0 0 1-4-4V8a4 4 0 0 1 4-4Zm4.8 4.4v7.2L16 12Z"/></svg>
+            </a></li>
+          </ul>
+        </section>
+      </div>
+
+      <div class="rodape__base">
+        <a href="index.html" aria-label="VIKTORS, página inicial"><img class="rodape__logo" src="logo-viktors.svg" alt="" width="219" height="27"></a>
+        <p class="rodape__direitos"><span>&copy; 2026 VIKTORS.</span> <span>Todos os direitos reservados.</span></p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

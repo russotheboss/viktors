@@ -72,6 +72,13 @@
   });
 })();
 
+/* TODO: contatos da loja, usados na página de contato e para receber os pedidos do checkout.
+   whatsapp: só números com DDD (ex.: "11999998888"). Vazio, o botão do checkout não aparece. */
+const atendimento = {
+  whatsapp: "",
+  email: "",
+};
+
 /* Catálogo: para incluir uma peça, copie um bloco e troque os dados.
    As fotos ficam em imagens/foto-<id>-<vista>.webp (e a menor, com -p no fim). */
 const cores = {
@@ -88,7 +95,8 @@ const descricaoPersonalizada = (personagem) =>
   `Estampa personalizada nas costas, com o rosto da sua namorada e a ${personagem}. O rosto que aparece na foto do produto é só um exemplo.`;
 
 /* "corDaFoto" é a cor que aparece nas fotos; "vistas" são as fotos que existem;
-   "personalizada" pede a foto do cliente antes de pôr na sacola */
+   "personalizada" pede a foto do cliente antes de pôr na sacola;
+   "categoria" é o grupo na loja: jaquetas, moletom, regatas, bermudas, calcas ou acessorios. Sem ela, a peça é uma camisa. */
 const catalogo = {
   "no-risk": {
     nome: "No Risk No Gain",
@@ -153,15 +161,14 @@ const catalogo = {
     vistas: ["costas"],
     descricao: descricaoPadrao,
   },
-  "my-melody": {
-    nome: "My Melody",
-    titulo: ["My", "Melody"],
+  lisa: {
+    nome: "Lisa",
+    titulo: ["Lisa"],
     preco: 147,
-    corDaFoto: "off-white",
-    cores: ["off-white"],
-    vistas: ["costas"],
-    descricao: descricaoPersonalizada("My Melody"),
-    personalizada: true,
+    corDaFoto: "preto",
+    cores: ["preto"],
+    vistas: ["costas", "frente"],
+    descricao: "Modelagem ampla e tecido encorpado. Estilo urbano, atitude em cada detalhe.",
   },
   kuromi: {
     nome: "Kuromi",
@@ -173,21 +180,23 @@ const catalogo = {
     descricao: descricaoPersonalizada("Kuromi"),
     personalizada: true,
   },
-  lisa: {
-    nome: "Lisa",
-    titulo: ["Lisa"],
+  "my-melody": {
+    nome: "My Melody",
+    titulo: ["My", "Melody"],
     preco: 147,
-    corDaFoto: "preto",
-    cores: ["preto"],
-    vistas: ["costas", "frente"],
-    descricao: "Modelagem ampla e tecido encorpado. Estilo urbano, atitude em cada detalhe.",
+    corDaFoto: "off-white",
+    cores: ["off-white"],
+    vistas: ["costas"],
+    descricao: descricaoPersonalizada("My Melody"),
+    personalizada: true,
   },
 };
 
-const emReais = (valor) => `R$ ${valor.toFixed(2).replace(".", ",")}`;
+const numeros = (texto) => texto.replace(/\D/g, "");
+const emReais = (valor) => valor.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
 
 /* Sacola: guarda as peças no navegador e mostra a quantidade no topo.
-   TODO: a página do carrinho ainda não lê esta lista. */
+   A lista aparece na sacola lateral (mais abaixo) e no checkout. */
 const sacola = {
   chave: "viktors-sacola",
 
@@ -200,11 +209,10 @@ const sacola = {
     }
   },
 
-  adicionar(peca) {
-    const itens = this.ler();
-    const igual = itens.find((i) => ["id", "tamanho", "cor", "foto"].every((dado) => i[dado] === peca[dado]));
-    if (igual) igual.quantidade++;
-    else itens.push({ ...peca, quantidade: 1 });
+  // Mesma peça, tamanho, cor e foto contam como um item só
+  codigo: (peca) => [peca.id, peca.tamanho, peca.cor, peca.foto ?? ""].join("|"),
+
+  gravar(itens) {
     try {
       localStorage.setItem(this.chave, JSON.stringify(itens));
     } catch {
@@ -214,9 +222,27 @@ const sacola = {
     return true;
   },
 
+  adicionar(peca) {
+    const itens = this.ler();
+    const igual = itens.find((i) => this.codigo(i) === this.codigo(peca));
+    if (igual) igual.quantidade++;
+    else itens.push({ ...peca, quantidade: 1 });
+    const ok = this.gravar(itens);
+    if (ok) this.abrir?.();
+    return ok;
+  },
+
+  // Quantidade 0 tira a peça da sacola
+  mudar(codigo, quantidade) {
+    const itens = this.ler().map((i) => (this.codigo(i) === codigo ? { ...i, quantidade } : i));
+    return this.gravar(itens.filter((i) => i.quantidade > 0));
+  },
+
   mostrar() {
+    document.dispatchEvent(new CustomEvent("sacola"));
     const total = this.ler().reduce((soma, i) => soma + i.quantidade, 0);
     const link = document.querySelector(".topo__sacola");
+    if (!link) return; // o topo do checkout não tem sacola
     const selo = link.querySelector(".topo__qtd");
     selo.hidden = total === 0;
     selo.textContent = total > 99 ? "99+" : total;
@@ -226,6 +252,91 @@ const sacola = {
 
 sacola.mostrar();
 window.addEventListener("pageshow", () => sacola.mostrar());
+window.addEventListener("storage", (e) => e.key === sacola.chave && sacola.mostrar());
+
+/* Contas: nascem quando o cliente finaliza a primeira compra (checkout.js) e guardam
+   os dados, os endereços e os pedidos. O cliente entra com o e-mail e o CPF da compra.
+   TODO: hoje as contas ficam só no navegador de quem comprou. Para abrir em outro aparelho
+   e proteger os dados com senha ou código, ligar estas funções a um servidor. */
+const contas = {
+  chave: "viktors-contas",
+  chaveAberta: "viktors-conta",
+
+  ler() {
+    try {
+      const lista = JSON.parse(localStorage.getItem(this.chave));
+      return Array.isArray(lista) ? lista : [];
+    } catch {
+      return [];
+    }
+  },
+
+  gravar(lista) {
+    try {
+      localStorage.setItem(this.chave, JSON.stringify(lista));
+      return true;
+    } catch {
+      return false;
+    }
+  },
+
+  // A conta em que o cliente está agora, ou null
+  aberta() {
+    try {
+      const cpf = localStorage.getItem(this.chaveAberta);
+      return this.ler().find((c) => c.cpf === cpf) ?? null;
+    } catch {
+      return null;
+    }
+  },
+
+  abrir(cpf) {
+    try {
+      localStorage.setItem(this.chaveAberta, cpf);
+      return true;
+    } catch {
+      return false;
+    }
+  },
+
+  entrar(email, cpf) {
+    const conta = this.ler().find((c) => c.cpf === numeros(cpf) && c.email.toLowerCase() === email.trim().toLowerCase());
+    return Boolean(conta) && this.abrir(conta.cpf);
+  },
+
+  sair() {
+    try {
+      localStorage.removeItem(this.chaveAberta);
+    } catch {}
+  },
+
+  // Troca dados da conta aberta, ex.: mudar({ nome: "Ana" })
+  mudar(dados) {
+    const cpf = this.aberta()?.cpf;
+    return Boolean(cpf) && this.gravar(this.ler().map((c) => (c.cpf === cpf ? { ...c, ...dados } : c)));
+  },
+
+  mesmoEndereco: (a, b) =>
+    ["cep", "endereco", "numero", "complemento"].every((campo) => a[campo].toLowerCase() === b[campo].toLowerCase()),
+
+  /* Põe o pedido na conta do CPF, criando a conta se for a primeira compra, e entra nela.
+     Pedido corrigido mantém o número e substitui o anterior, mesmo que o CPF tenha mudado. */
+  registrar(cliente, pedido) {
+    const lista = this.ler()
+      .map((c) => ({ ...c, pedidos: c.pedidos.filter((p) => p.numero !== pedido.numero) }))
+      .filter((c) => c.pedidos.length || !this.temPedido(c.cpf, pedido.numero));
+    let conta = lista.find((c) => c.cpf === cliente.cpf);
+    if (!conta) lista.push((conta = { enderecos: [], pedidos: [] }));
+    Object.assign(conta, cliente);
+    if (!conta.enderecos.some((e) => this.mesmoEndereco(e, pedido.entrega))) conta.enderecos.push(pedido.entrega);
+    conta.pedidos.unshift(pedido);
+    return this.gravar(lista) && this.abrir(cliente.cpf);
+  },
+
+  temPedido(cpf, numero) {
+    return this.ler().some((c) => c.cpf === cpf && c.pedidos.some((p) => p.numero === numero));
+  },
+};
 
 /* Fotos dos clientes: ficam no navegador de quem compra, e a peça na sacola leva o código em "foto".
    TODO: ao finalizar o pedido, enviar a foto para a loja (precisa de servidor). */
@@ -250,7 +361,8 @@ const fotosClientes = {
     });
   },
 
-  naSacola: (codigo) => sacola.ler().some((i) => i.foto === codigo),
+  emUso: (codigo) =>
+    [sacola.ler(), ...contas.ler().flatMap((c) => c.pedidos.map((p) => p.itens))].flat().some((i) => i.foto === codigo),
   ler(codigo) {
     return this.usar("readonly", (fotos) => fotos.get(codigo));
   },
@@ -258,10 +370,10 @@ const fotosClientes = {
     return this.usar("readwrite", (fotos) => fotos.put(arquivo, codigo));
   },
   async apagar(codigo) {
-    if (!this.naSacola(codigo)) await this.usar("readwrite", (fotos) => fotos.delete(codigo));
+    if (!this.emUso(codigo)) await this.usar("readwrite", (fotos) => fotos.delete(codigo));
   },
 
-  // Apaga as fotos que ninguém pôs na sacola em 7 dias (o código começa pela data)
+  // Apaga as fotos que em 7 dias não foram para a sacola nem para um pedido (o código começa pela data)
   async limpar() {
     const limite = Date.now() - 7 * 24 * 60 * 60 * 1000;
     const codigos = await this.usar("readonly", (fotos) => fotos.getAllKeys());
@@ -269,10 +381,158 @@ const fotosClientes = {
   },
 };
 
+/* Sacola lateral: abre pelo ícone do topo e ao adicionar uma peça */
+(() => {
+  const link = document.querySelector(".topo__sacola");
+  if (!link) return;
+
+  const gaveta = document.createElement("dialog");
+  gaveta.className = "gaveta";
+  gaveta.setAttribute("aria-labelledby", "gaveta-titulo");
+  gaveta.innerHTML = `
+    <div class="gaveta__painel">
+      <header class="gaveta__topo">
+        <h2 id="gaveta-titulo">Sua sacola <span class="gaveta__qtd"></span></h2>
+        <button class="gaveta__fechar" type="button" aria-label="Fechar sacola">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg>
+        </button>
+      </header>
+      <ul class="gaveta__itens"></ul>
+      <div class="gaveta__vazia">
+        <p>Sua sacola está vazia.</p>
+        <a class="gaveta__finalizar" href="loja.html">Ver os produtos</a>
+      </div>
+      <footer class="gaveta__fim">
+        <p class="gaveta__subtotal" role="status"><span>Subtotal</span> <strong></strong></p>
+        <p class="gaveta__frete">Frete não incluído.</p>
+        <a class="gaveta__finalizar" href="checkout.html">Finalizar compra
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18M14 5l7 7-7 7"/></svg>
+        </a>
+        <button class="gaveta__continuar" type="button">Continuar comprando</button>
+      </footer>
+    </div>`;
+  document.body.append(gaveta);
+
+  const $ = (seletor) => gaveta.querySelector(seletor);
+  const lista = $(".gaveta__itens");
+  let fotosAbertas = [];
+
+  // Miniatura da foto que o cliente enviou nas peças personalizadas
+  const mostrarFoto = async (li, codigo) => {
+    try {
+      const arquivo = await fotosClientes.ler(codigo);
+      if (!arquivo || !li.isConnected) return;
+      const img = new Image();
+      img.alt = "Foto enviada";
+      img.src = URL.createObjectURL(arquivo);
+      fotosAbertas.push(img.src);
+      li.querySelector(".gaveta__foto").prepend(img);
+    } catch {}
+  };
+
+  const desenhar = () => {
+    const itens = sacola.ler().filter((i) => Object.hasOwn(catalogo, i.id) && i.quantidade > 0);
+    fotosAbertas.forEach((endereco) => URL.revokeObjectURL(endereco));
+    fotosAbertas = [];
+
+    lista.replaceChildren(
+      ...itens.map((i) => {
+        const peca = catalogo[i.id];
+        const li = document.createElement("li");
+        li.dataset.codigo = sacola.codigo(i);
+        li.innerHTML = `
+          <a class="gaveta__imagem" tabindex="-1" aria-hidden="true"><img alt="" width="540" height="720"></a>
+          <div class="gaveta__dados">
+            <a class="gaveta__nome"></a>
+            <span class="gaveta__detalhe"></span>
+            ${i.foto ? '<span class="gaveta__foto">Personalizada com foto</span>' : ""}
+            <div class="gaveta__linha">
+              <div class="gaveta__passos" role="group">
+                <button type="button" data-acao="menos">−</button>
+                <span></span>
+                <button type="button" data-acao="mais">+</button>
+              </div>
+              <strong></strong>
+            </div>
+            <button class="gaveta__remover" type="button" data-acao="remover">Remover</button>
+          </div>`;
+        const detalhe = `${cores[i.cor]?.nome ?? i.cor} · ${i.tamanho}`;
+        const endereco = `produto.html?p=${i.id}&cor=${encodeURIComponent(i.cor)}`;
+        li.querySelectorAll("a").forEach((a) => (a.href = endereco));
+        li.querySelector("img").src = `imagens/card-${i.id}.webp`;
+        li.querySelector(".gaveta__nome").textContent = peca.nome;
+        li.querySelector(".gaveta__detalhe").textContent = detalhe;
+        li.querySelector(".gaveta__passos").setAttribute("aria-label", `Quantidade de ${peca.nome}, ${detalhe}`);
+        li.querySelector(".gaveta__passos span").textContent = i.quantidade;
+        li.querySelector(".gaveta__linha strong").textContent = emReais(peca.preco * i.quantidade);
+        const [menos, mais, remover] = li.querySelectorAll("button");
+        menos.setAttribute("aria-label", "Diminuir quantidade");
+        mais.setAttribute("aria-label", "Aumentar quantidade");
+        remover.setAttribute("aria-label", `Remover ${peca.nome}, ${detalhe}`);
+        menos.disabled = i.quantidade === 1;
+        mais.disabled = i.quantidade >= 99;
+        return li;
+      }),
+    );
+    itens.forEach((i, n) => i.foto && mostrarFoto(lista.children[n], i.foto));
+
+    const total = itens.reduce((soma, i) => soma + i.quantidade, 0);
+    $(".gaveta__qtd").textContent = total ? `(${total})` : "";
+    $(".gaveta__subtotal strong").textContent = emReais(itens.reduce((soma, i) => soma + catalogo[i.id].preco * i.quantidade, 0));
+    gaveta.classList.toggle("gaveta--vazia", !itens.length);
+  };
+
+  lista.addEventListener("click", (e) => {
+    const botao = e.target.closest("[data-acao]");
+    if (!botao) return;
+    const { codigo } = botao.closest("li").dataset;
+    const { acao } = botao.dataset;
+    const item = sacola.ler().find((i) => sacola.codigo(i) === codigo);
+    if (!item) return desenhar();
+    sacola.mudar(codigo, { menos: Math.max(item.quantidade - 1, 1), mais: item.quantidade + 1, remover: 0 }[acao]);
+
+    if (acao === "remover") {
+      $(".gaveta__fechar").focus();
+      // A foto também sai do navegador, a não ser que ainda esteja escolhida na página da peça
+      let escolhida = null;
+      try {
+        escolhida = sessionStorage.getItem("viktors-foto");
+      } catch {}
+      if (item.foto && item.foto !== escolhida) fotosClientes.apagar(item.foto).catch(() => {});
+      return;
+    }
+    // A lista foi refeita: devolve o foco ao botão usado
+    const linha = [...lista.children].find((li) => li.dataset.codigo === codigo);
+    const usado = linha?.querySelector(`[data-acao="${acao}"]`);
+    (usado?.disabled ? linha.querySelector('[data-acao="mais"]') : usado)?.focus();
+  });
+
+  sacola.abrir = () => {
+    if (gaveta.open) return;
+    const raiz = document.documentElement;
+    raiz.style.setProperty("--barra", `${innerWidth - raiz.clientWidth}px`);
+    gaveta.showModal();
+  };
+  link.addEventListener("click", (e) => {
+    if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault();
+    sacola.abrir();
+  });
+  $(".gaveta__fechar").addEventListener("click", () => gaveta.close());
+  $(".gaveta__continuar").addEventListener("click", () => gaveta.close());
+  // Clique fora do painel
+  gaveta.addEventListener("click", (e) => e.target === gaveta && gaveta.close());
+  window.addEventListener("pagehide", () => gaveta.close());
+
+  document.addEventListener("sacola", desenhar);
+  desenhar();
+})();
+
 /* Menu do celular */
 (() => {
   const botao = document.querySelector(".topo__abrir");
   const menu = document.querySelector(".topo__menu");
+  if (!botao) return; // o topo do checkout não tem menu
   const abrir = (sim) => {
     menu.classList.toggle("topo__menu--aberto", sim);
     botao.setAttribute("aria-expanded", sim);
@@ -442,7 +702,11 @@ const fotosClientes = {
     card.parentElement.prepend(card);
   }
 
-  /* Cor */
+  /* Cor: a loja pode abrir a peça já na cor filtrada (&cor=) */
+  const corPedida = new URLSearchParams(location.search).get("cor");
+  pagina.querySelectorAll('input[name="cor"]').forEach((opcao) => {
+    if (opcao.value === corPedida) opcao.checked = true;
+  });
   const corEscolhida = () => $('input[name="cor"]:checked').value;
   const mostrarCor = () => {
     const cor = corEscolhida();
@@ -688,10 +952,10 @@ const fotosClientes = {
   medir.observe($(".produto__compra"));
 })();
 
-/* Favoritos: corações da coleção e do "Combina com" */
-(() => {
+/* Favoritos: corações da coleção, da loja e do "Combina com" */
+const favoritos = (() => {
   const chave = "viktors-favoritos";
-  const botoes = document.querySelectorAll(".colecao__favorito, .combina__favorito");
+  const seletor = ".colecao__favorito, .combina__favorito";
   const ler = () => {
     try {
       const lista = JSON.parse(localStorage.getItem(chave));
@@ -702,52 +966,52 @@ const fotosClientes = {
   };
   const mostrar = () => {
     const lista = ler();
-    botoes.forEach((botao) => botao.setAttribute("aria-pressed", lista.includes(botao.dataset.id)));
+    document.querySelectorAll(seletor).forEach((botao) => {
+      botao.setAttribute("aria-pressed", lista.includes(botao.dataset.id));
+    });
   };
 
-  botoes.forEach((botao) => {
-    botao.addEventListener("click", () => {
-      const marcado = botao.getAttribute("aria-pressed") !== "true";
-      const lista = ler().filter((item) => item !== botao.dataset.id);
-      if (marcado) lista.push(botao.dataset.id);
-      try {
-        localStorage.setItem(chave, JSON.stringify(lista));
-      } catch {}
-      botao.setAttribute("aria-pressed", marcado);
-    });
+  document.addEventListener("click", (e) => {
+    const botao = e.target.closest(seletor);
+    if (!botao) return;
+    const marcado = botao.getAttribute("aria-pressed") !== "true";
+    const lista = ler().filter((item) => item !== botao.dataset.id);
+    if (marcado) lista.push(botao.dataset.id);
+    try {
+      localStorage.setItem(chave, JSON.stringify(lista));
+    } catch {}
+    botao.setAttribute("aria-pressed", marcado);
   });
   mostrar();
   window.addEventListener("pageshow", mostrar);
+  return { mostrar };
 })();
 
-/* Nova coleção: adicionar à sacola direto do card */
+/* Nova coleção e loja: adicionar à sacola direto do card.
+   As personalizadas não têm esses botões: precisam da foto, na página da peça. */
 (() => {
   const colecao = document.querySelector(".colecao");
   if (!colecao) return;
   const aviso = colecao.querySelector(".colecao__aviso");
+  const convite = "Adicionar · escolha o tamanho";
+  const voltas = new WeakMap();
 
-  colecao.querySelectorAll(".colecao__adicionar").forEach((painel) => {
-    const { id } = painel.closest(".colecao__card").dataset;
+  colecao.addEventListener("click", (e) => {
+    const botao = e.target.closest(".colecao__adicionar button");
+    if (!botao) return;
+    const texto = botao.parentElement.querySelector("p");
+    const { id, cor } = botao.closest(".colecao__card").dataset;
     const peca = catalogo[id];
-    if (peca.personalizada) return; // precisa da foto: o card leva à página da peça
-    const texto = painel.querySelector("p");
-    const convite = texto.textContent;
-    let volta;
-
-    painel.addEventListener("click", (e) => {
-      const botao = e.target.closest("button");
-      if (!botao) return;
-      const ok = sacola.adicionar({
-        id,
-        nome: peca.nome,
-        cor: peca.corDaFoto,
-        tamanho: botao.value,
-        preco: peca.preco,
-      });
-      texto.textContent = ok ? `Adicionado · tamanho ${botao.value}` : "Não foi possível adicionar";
-      aviso.textContent = ok ? `${peca.nome}, tamanho ${botao.value}, adicionado à sacola.` : texto.textContent;
-      clearTimeout(volta);
-      volta = setTimeout(() => (texto.textContent = convite), 1800);
+    const ok = sacola.adicionar({
+      id,
+      nome: peca.nome,
+      cor: cor ?? peca.corDaFoto,
+      tamanho: botao.value,
+      preco: peca.preco,
     });
+    texto.textContent = ok ? `Adicionado · tamanho ${botao.value}` : "Não foi possível adicionar";
+    aviso.textContent = ok ? `${peca.nome}, tamanho ${botao.value}, adicionado à sacola.` : texto.textContent;
+    clearTimeout(voltas.get(texto));
+    voltas.set(texto, setTimeout(() => (texto.textContent = convite), 1800));
   });
 })();

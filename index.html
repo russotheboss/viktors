@@ -8,6 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,400;0,500;0,600;0,700;0,800;1,800&display=swap">
   <link rel="stylesheet" href="style.css">
+  <script src="carregamento.js"></script>
   <script src="script.js" defer></script>
 </head>
 <body>
@@ -18,13 +19,13 @@
 
     <nav class="menu topo__menu" id="menu-principal" aria-label="Menu principal">
       <ul>
-        <!-- TODO: criar a página de looks -->
-        <li><a href="index.html#colecao">Loja</a></li>
+        <li><a href="index.html" aria-current="page">Início</a></li>
+        <li><a href="loja.html">Loja</a></li>
         <li><a href="index.html#colecao">Coleção</a></li>
-        <li><a href="#">Looks</a></li>
-        <li><a href="produto.html">Acessórios</a></li>
+        <li><a href="loja.html?categoria=acessorios">Acessórios</a></li>
+        <li><a href="sobre.html">Sobre nós</a></li>
         <li class="topo__so-celular"><a href="contato.html">Contato</a></li>
-        <li class="topo__so-celular"><a href="#">Minha conta</a></li>
+        <li class="topo__so-celular"><a href="conta.html">Minha conta</a></li>
       </ul>
     </nav>
 
@@ -32,14 +33,14 @@
 
     <div class="topo__acoes">
       <span class="menu topo__contato"><a href="contato.html">Contato</a></span>
-      <!-- TODO: ligar a busca e a conta quando existirem -->
+      <!-- TODO: ligar a busca quando existir -->
       <a class="topo__icone" href="#" aria-label="Buscar">
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5.5 5.5"/></svg>
       </a>
-      <a class="topo__icone topo__conta" href="#" aria-label="Minha conta">
+      <a class="topo__icone topo__conta" href="conta.html" aria-label="Minha conta">
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="7" r="4.4"/><path d="M3.8 21.5v-1a5.6 5.6 0 0 1 5.6-5.6h5.2a5.6 5.6 0 0 1 5.6 5.6v1"/></svg>
       </a>
-      <a class="topo__icone topo__sacola" href="carrinho.html" aria-label="Sacola">
+      <a class="topo__icone topo__sacola" href="checkout.html" aria-haspopup="dialog" aria-label="Sacola">
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4.6 7.5h14.8l1 12.2a1.8 1.8 0 0 1-1.8 1.9H5.4a1.8 1.8 0 0 1-1.8-1.9ZM8.3 10V6a3.7 3.7 0 0 1 7.4 0v4"/></svg>
         <span class="topo__qtd" hidden></span>
       </a>
@@ -63,7 +64,7 @@
         </picture>
       </div>
 
-      <form class="hero__compra" action="carrinho.html">
+      <form class="hero__compra" action="checkout.html">
         <div class="hero__textos">
           <p class="hero__tipo">Camiseta oversized</p>
           <h1 class="hero__titulo" id="hero-titulo">No Risk<br>No Gain</h1>
@@ -118,8 +119,7 @@
     <section class="colecao" id="colecao" aria-labelledby="colecao-titulo">
       <div class="colecao__cabecalho">
         <h2 class="colecao__titulo" id="colecao-titulo">Nova coleção</h2>
-        <!-- TODO: apontar para a página com todos os produtos quando ela existir -->
-        <a class="colecao__tudo" href="#colecao">Ver tudo</a>
+        <a class="colecao__tudo" href="loja.html">Ver tudo</a>
       </div>
 
       <ul class="colecao__lista">
@@ -295,23 +295,31 @@
         <nav aria-labelledby="rodape-loja-titulo">
           <h2 class="rodape__titulo" id="rodape-loja-titulo">Loja</h2>
           <ul class="rodape__lista">
-            <li><a href="produto.html">Jaquetas</a></li>
-            <li><a href="produto.html">Moletom</a></li>
-            <li><a href="produto.html">Regatas</a></li>
-            <li><a href="produto.html">Camisas</a></li>
-            <li><a href="produto.html">Bermudas</a></li>
+            <li><a href="loja.html?categoria=jaquetas">Jaquetas</a></li>
+            <li><a href="loja.html?categoria=moletom">Moletom</a></li>
+            <li><a href="loja.html?categoria=regatas">Regatas</a></li>
+            <li><a href="loja.html?categoria=camisas">Camisas</a></li>
+            <li><a href="loja.html?categoria=bermudas">Bermudas</a></li>
+            <li><a href="loja.html?categoria=calcas">Calças</a></li>
           </ul>
         </nav>
 
         <nav aria-labelledby="rodape-ajuda-titulo">
           <h2 class="rodape__titulo" id="rodape-ajuda-titulo">Ajuda</h2>
           <ul class="rodape__lista">
-            <li><a href="contato.html#faq-titulo">Dúvidas frequentes</a></li>
-            <li><a href="contato.html#faq-titulo">Trocas e devoluções</a></li>
-            <!-- TODO: criar as páginas de rastreio e de história da marca -->
-            <li><a href="#">Rastrear pedido</a></li>
+            <li><a href="contato.html#duvidas">Dúvidas frequentes</a></li>
+            <li><a href="conta.html#pedidos">Rastrear pedido</a></li>
             <li><a href="contato.html">Fale com a gente</a></li>
-            <li><a href="#">Nossa história</a></li>
+            <li><a href="sobre.html">Nossa história</a></li>
+          </ul>
+        </nav>
+
+        <nav aria-labelledby="rodape-politicas-titulo">
+          <h2 class="rodape__titulo" id="rodape-politicas-titulo">Políticas</h2>
+          <ul class="rodape__lista">
+            <li><a href="trocas.html">Trocas e devoluções</a></li>
+            <li><a href="entrega.html">Entrega e frete</a></li>
+            <li><a href="privacidade.html">Privacidade</a></li>
           </ul>
         </nav>
 

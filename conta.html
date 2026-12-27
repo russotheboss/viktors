@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Minha conta - VIKTORS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <script src="carregamento.js"></script>
+  <script src="script.js" defer></script>
+  <script src="campos.js" defer></script>
+  <script src="conta-exemplo.js" defer></script>
+  <script src="conta.js" defer></script>
+</head>
+<body class="pagina-conta">
+  <header class="topo">
+    <button class="topo__abrir" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu-principal">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+
+    <nav class="menu topo__menu" id="menu-principal" aria-label="Menu principal">
+      <ul>
+        <li><a href="index.html">Início</a></li>
+        <li><a href="loja.html">Loja</a></li>
+        <li><a href="index.html#colecao">Coleção</a></li>
+        <li><a href="loja.html?categoria=acessorios">Acessórios</a></li>
+        <li><a href="sobre.html">Sobre nós</a></li>
+        <li class="topo__so-celular"><a href="contato.html">Contato</a></li>
+        <li class="topo__so-celular"><a href="conta.html" aria-current="page">Minha conta</a></li>
+      </ul>
+    </nav>
+
+    <a class="topo__logo" href="index.html" aria-label="VIKTORS, página inicial"><img src="logo-viktors-branco.svg" alt="" width="196" height="19"></a>
+
+    <div class="topo__acoes">
+      <span class="menu topo__contato"><a href="contato.html">Contato</a></span>
+      <!-- TODO: ligar a busca quando existir -->
+      <a class="topo__icone" href="#" aria-label="Buscar">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5.5 5.5"/></svg>
+      </a>
+      <a class="topo__icone topo__conta" href="conta.html" aria-current="page" aria-label="Minha conta">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="7" r="4.4"/><path d="M3.8 21.5v-1a5.6 5.6 0 0 1 5.6-5.6h5.2a5.6 5.6 0 0 1 5.6 5.6v1"/></svg>
+      </a>
+      <a class="topo__icone topo__sacola" href="checkout.html" aria-haspopup="dialog" aria-label="Sacola">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4.6 7.5h14.8l1 12.2a1.8 1.8 0 0 1-1.8 1.9H5.4a1.8 1.8 0 0 1-1.8-1.9ZM8.3 10V6a3.7 3.7 0 0 1 7.4 0v4"/></svg>
+        <span class="topo__qtd" hidden></span>
+      </a>
+    </div>
+  </header>
+
+  <main class="conta">
+    <nav class="conta__caminho" aria-label="Você está em"><a href="index.html">Início</a> / <span aria-current="page">Minha conta</span></nav>
+    <h1 class="conta__titulo">Minha conta</h1>
+
+    <!-- Fora da conta -->
+    <section class="conta__entrar conta__quadro" aria-labelledby="entrar-titulo" hidden>
+      <h2 id="entrar-titulo" tabindex="-1">Entrar</h2>
+      <p>Use o e-mail e o CPF da sua compra.</p>
+      <form novalidate>
+              <div class="compra__campo">
+                <label for="entrar-email">E-mail *</label>
+                <input id="entrar-email" name="email" type="email" autocomplete="email" autocapitalize="off" spellcheck="false" required>
+              </div>
+              <div class="compra__campo">
+                <label for="entrar-cpf">CPF *</label>
+                <input id="entrar-cpf" name="cpf" type="text" inputmode="numeric" autocomplete="off" placeholder="000.000.000-00" required>
+              </div>
+        <p class="conta__erro" role="alert"></p>
+        <button class="conta__botao" type="submit">Entrar</button>
+      </form>
+      <p class="conta__convite"><strong>Ainda não tem conta?</strong> Ela é criada quando você finaliza a primeira compra. <a href="loja.html">Ver os produtos</a></p>
+    </section>
+
+    <!-- Dentro da conta -->
+    <div class="conta__colunas" hidden>
+      <nav class="conta__menu" aria-labelledby="conta-menu-titulo">
+        <h2 id="conta-menu-titulo">Minha conta</h2>
+        <ul>
+            <li><a href="#visao-geral"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 10.5 12 3l8.5 7.5V20a1 1 0 0 1-1 1H15v-6.5H9V21H4.5a1 1 0 0 1-1-1Z"/></svg>Visão geral</a></li>
+            <li><a href="#pedidos"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2.5 8.5 4.7v9.6L12 21.5l-8.5-4.7V7.2ZM3.5 7.2 12 12l8.5-4.8M12 12v9.5M7.7 4.9l8.5 4.8"/></svg>Meus pedidos</a></li>
+            <li><a href="#enderecos"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21.5S4.5 15 4.5 9.8a7.5 7.5 0 0 1 15 0C19.5 15 12 21.5 12 21.5ZM12 12.6a2.8 2.8 0 1 0 0-5.6 2.8 2.8 0 0 0 0 5.6Z"/></svg>Endereços</a></li>
+            <li><a href="#dados"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 11.5a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9ZM4 21.5v-1a5.5 5.5 0 0 1 5.5-5.5h5a5.5 5.5 0 0 1 5.5 5.5v1"/></svg>Dados da conta</a></li>
+            <li><button class="conta__sair" type="button"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 7V4.5a1 1 0 0 0-1-1h-9a1 1 0 0 0-1 1v15a1 1 0 0 0 1 1h9a1 1 0 0 0 1-1V17M9.5 12h12M17.5 8l4 4-4 4"/></svg>Sair</button></li>
+        </ul>
+      </nav>
+
+      <div class="conta__conteudo">
+        <section data-vista="visao-geral" hidden>
+          <h2 class="conta__ola" tabindex="-1"></h2>
+          <h3>Seu último pedido</h3>
+          <div class="conta__ultimo"></div>
+          <div class="conta__linha-titulo">
+            <h3>Meus pedidos</h3>
+            <a class="conta__todos" href="#pedidos"><span>Ver todos</span><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18M14 5l7 7-7 7"/></svg></a>
+          </div>
+          <div class="conta__recentes"></div>
+          <div class="conta__atalhos">
+            <a class="conta__quadro" href="#enderecos"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21.5S4.5 15 4.5 9.8a7.5 7.5 0 0 1 15 0C19.5 15 12 21.5 12 21.5ZM12 12.6a2.8 2.8 0 1 0 0-5.6 2.8 2.8 0 0 0 0 5.6Z"/></svg><span><strong>Endereço de entrega</strong>Gerencie seus endereços de entrega.</span><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18M14 5l7 7-7 7"/></svg></a>
+            <a class="conta__quadro" href="#dados"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 11.5a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9ZM4 21.5v-1a5.5 5.5 0 0 1 5.5-5.5h5a5.5 5.5 0 0 1 5.5 5.5v1"/></svg><span><strong>Dados da conta</strong>Edite suas informações da conta.</span><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18M14 5l7 7-7 7"/></svg></a>
+          </div>
+        </section>
+
+        <section data-vista="pedidos" hidden>
+          <h2 tabindex="-1">Meus pedidos</h2>
+          <div class="conta__lista"></div>
+        </section>
+
+        <section data-vista="pedido" hidden>
+          <a class="conta__voltar" href="#pedidos"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12H3M10 5l-7 7 7 7"/></svg><span>Meus pedidos</span></a>
+          <h2 tabindex="-1">Detalhes do pedido</h2>
+          <div class="conta__detalhe"></div>
+        </section>
+
+        <section data-vista="enderecos" hidden>
+          <h2 tabindex="-1">Endereços</h2>
+          <ul class="conta__enderecos"></ul>
+          <button class="conta__botao conta__novo" type="button">Adicionar endereço</button>
+          <form class="conta__quadro conta__form conta__form-endereco" novalidate hidden>
+            <h3 tabindex="-1"></h3>
+            <div class="compra__cep">
+              <div class="compra__campo">
+                <label for="conta-cep">CEP *</label>
+                <input id="conta-cep" name="cep" type="text" inputmode="numeric" autocomplete="postal-code" maxlength="9" required>
+              </div>
+              <button class="compra__buscar" type="button">Buscar CEP</button>
+            </div>
+            <p class="compra__cep-aviso" role="status"></p>
+            <div class="compra__linha compra__linha--rua">
+              <div class="compra__campo">
+                <label for="conta-endereco">Endereço *</label>
+                <input id="conta-endereco" name="endereco" type="text" autocomplete="address-line1" required>
+              </div>
+              <div class="compra__campo">
+                <label for="conta-numero">Número *</label>
+                <input id="conta-numero" name="numero" type="text" autocomplete="off" required>
+              </div>
+            </div>
+            <div class="compra__linha compra__linha--cidade">
+              <div class="compra__campo">
+                <label for="conta-complemento">Complemento</label>
+                <input id="conta-complemento" name="complemento" type="text" autocomplete="address-line2">
+              </div>
+              <div class="compra__campo">
+                <label for="conta-bairro">Bairro *</label>
+                <input id="conta-bairro" name="bairro" type="text" autocomplete="address-level3" required>
+              </div>
+            </div>
+            <div class="compra__linha compra__linha--cidade">
+              <div class="compra__campo">
+                <label for="conta-cidade">Cidade *</label>
+                <input id="conta-cidade" name="cidade" type="text" autocomplete="address-level2" required>
+              </div>
+              <div class="compra__campo">
+                <label for="conta-estado">Estado *</label>
+                <select id="conta-estado" name="estado" autocomplete="address-level1" required>
+                  <option value="">Selecione o estado</option>
+                <option value="AC">Acre</option>
+                <option value="AL">Alagoas</option>
+                <option value="AP">Amapá</option>
+                <option value="AM">Amazonas</option>
+                <option value="BA">Bahia</option>
+                <option value="CE">Ceará</option>
+                <option value="DF">Distrito Federal</option>
+                <option value="ES">Espírito Santo</option>
+                <option value="GO">Goiás</option>
+                <option value="MA">Maranhão</option>
+                <option value="MT">Mato Grosso</option>
+                <option value="MS">Mato Grosso do Sul</option>
+                <option value="MG">Minas Gerais</option>
+                <option value="PA">Pará</option>
+                <option value="PB">Paraíba</option>
+                <option value="PR">Paraná</option>
+                <option value="PE">Pernambuco</option>
+                <option value="PI">Piauí</option>
+                <option value="RJ">Rio de Janeiro</option>
+                <option value="RN">Rio Grande do Norte</option>
+                <option value="RS">Rio Grande do Sul</option>
+                <option value="RO">Rondônia</option>
+                <option value="RR">Roraima</option>
+                <option value="SC">Santa Catarina</option>
+                <option value="SP">São Paulo</option>
+                <option value="SE">Sergipe</option>
+                <option value="TO">Tocantins</option>
+                </select>
+              </div>
+            </div>
+            <div class="conta__acoes">
+              <button class="conta__botao" type="submit">Salvar endereço</button>
+              <button class="conta__link conta__cancelar" type="button">Cancelar</button>
+            </div>
+          </form>
+        </section>
+
+        <section data-vista="dados" hidden>
+          <h2 tabindex="-1">Dados da conta</h2>
+          <form class="conta__quadro conta__form conta__form-dados" novalidate>
+            <div class="compra__linha">
+              <div class="compra__campo">
+                <label for="conta-nome">Nome *</label>
+                <input id="conta-nome" name="nome" type="text" autocomplete="given-name" required>
+              </div>
+              <div class="compra__campo">
+                <label for="conta-sobrenome">Sobrenome *</label>
+                <input id="conta-sobrenome" name="sobrenome" type="text" autocomplete="family-name" required>
+              </div>
+            </div>
+            <div class="compra__linha">
+              <div class="compra__campo">
+                <label for="conta-email">E-mail *</label>
+                <input id="conta-email" name="email" type="email" autocomplete="email" autocapitalize="off" spellcheck="false" required>
+              </div>
+              <div class="compra__campo">
+                <label for="conta-whatsapp">WhatsApp *</label>
+                <input id="conta-whatsapp" name="whatsapp" type="tel" autocomplete="tel-national" placeholder="(00) 00000-0000" required>
+              </div>
+            </div>
+            <div class="compra__linha">
+              <div class="compra__campo">
+                <label for="conta-cpf">CPF</label>
+                <input id="conta-cpf" name="cpf" type="text" aria-describedby="conta-cpf-nota" readonly>
+                <p class="conta__nota" id="conta-cpf-nota">O CPF identifica sua conta e não pode ser alterado.</p>
+              </div>
+            </div>
+            <div class="conta__acoes">
+              <button class="conta__botao" type="submit">Salvar alterações</button>
+            </div>
+          </form>
+        </section>
+
+        <p class="conta__aviso" role="status"></p>
+      </div>
+    </div>
+    <noscript><p>Ative o JavaScript do navegador para ver sua conta.</p></noscript>
+  </main>
+
+  <footer class="rodape">
+    <div class="rodape__conteudo">
+      <img class="rodape__logo rodape__logo--topo" src="logo-viktors.svg" alt="" width="219" height="27">
+
+      <div class="rodape__topo">
+        <section class="rodape__newsletter" aria-labelledby="rodape-newsletter-titulo">
+          <h2 class="rodape__chamada" id="rodape-newsletter-titulo">Saiba antes<br>de todo mundo.</h2>
+          <p class="rodape__apoio">Receba em primeira mão os próximos drops da VIKTORS.</p>
+          <form class="rodape__form" action="#" method="post">
+            <div class="rodape__campo">
+              <input type="email" name="email" placeholder="Seu e-mail" aria-label="Seu e-mail" autocomplete="email" autocapitalize="off" autocorrect="off" spellcheck="false" required>
+            </div>
+            <button type="submit">
+              Assinar
+              <span class="rodape__seta" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M4 16 15 5M6 4.5h9.5V14"/></svg>
+              </span>
+            </button>
+          </form>
+        </section>
+
+        <nav aria-labelledby="rodape-loja-titulo">
+          <h2 class="rodape__titulo" id="rodape-loja-titulo">Loja</h2>
+          <ul class="rodape__lista">
+            <li><a href="loja.html?categoria=jaquetas">Jaquetas</a></li>
+            <li><a href="loja.html?categoria=moletom">Moletom</a></li>
+            <li><a href="loja.html?categoria=regatas">Regatas</a></li>
+            <li><a href="loja.html?categoria=camisas">Camisas</a></li>
+            <li><a href="loja.html?categoria=bermudas">Bermudas</a></li>
+            <li><a href="loja.html?categoria=calcas">Calças</a></li>
+          </ul>
+        </nav>
+
+        <nav aria-labelledby="rodape-ajuda-titulo">
+          <h2 class="rodape__titulo" id="rodape-ajuda-titulo">Ajuda</h2>
+          <ul class="rodape__lista">
+            <li><a href="contato.html#duvidas">Dúvidas frequentes</a></li>
+            <li><a href="conta.html#pedidos">Rastrear pedido</a></li>
+            <li><a href="contato.html">Fale com a gente</a></li>
+            <li><a href="sobre.html">Nossa história</a></li>
+          </ul>
+        </nav>
+
+        <nav aria-labelledby="rodape-politicas-titulo">
+          <h2 class="rodape__titulo" id="rodape-politicas-titulo">Políticas</h2>
+          <ul class="rodape__lista">
+            <li><a href="trocas.html">Trocas e devoluções</a></li>
+            <li><a href="entrega.html">Entrega e frete</a></li>
+            <li><a href="privacidade.html">Privacidade</a></li>
+          </ul>
+        </nav>
+
+        <section class="rodape__atendimento" aria-labelledby="rodape-atendimento-titulo">
+          <h2 class="rodape__titulo" id="rodape-atendimento-titulo">Atendimento</h2>
+          <p class="rodape__horario">Segunda a sexta, das 9h às 18h</p>
+          <!-- TODO: trocar "#" pelos links dos perfis da VIKTORS -->
+          <ul class="rodape__redes">
+            <li><a href="#" aria-label="Instagram">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5.5"/><circle cx="12" cy="12" r="4.6"/><circle cx="17.6" cy="6.4" r="1.3" fill="currentColor" stroke="none"/></svg>
+            </a></li>
+            <li><a href="#" aria-label="TikTok">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" aria-hidden="true"><path d="M14 1.5V16a5 5 0 1 1-5-5M14 2c.4 3.6 3 6 7 6.2"/></svg>
+            </a></li>
+            <li><a href="#" aria-label="YouTube">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5 4h14a4 4 0 0 1 4 4v8a4 4 0 0 1-4 4H5a4 4 0 0 1-4-4V8a4 4 0 0 1 4-4Zm4.8 4.4v7.2L16 12Z"/></svg>
+            </a></li>
+          </ul>
+        </section>
+      </div>
+
+      <div class="rodape__base">
+        <a href="index.html" aria-label="VIKTORS, página inicial"><img class="rodape__logo" src="logo-viktors.svg" alt="" width="219" height="27"></a>
+        <p class="rodape__direitos"><span>&copy; 2026 VIKTORS.</span> <span>Todos os direitos reservados.</span></p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

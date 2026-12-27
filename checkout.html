@@ -9,163 +9,190 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&display=swap">
   <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
+  <script src="qrcode.js" defer></script>
+  <script src="campos.js" defer></script>
+  <script src="checkout.js" defer></script>
 </head>
-<body>
-  <header class="topo">
-    <button class="topo__abrir" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu-principal">
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
-    </button>
-
-    <nav class="menu topo__menu" id="menu-principal" aria-label="Menu principal">
-      <ul>
-        <!-- TODO: criar a página de looks -->
-        <li><a href="index.html#colecao">Loja</a></li>
-        <li><a href="index.html#colecao">Coleção</a></li>
-        <li><a href="#">Looks</a></li>
-        <li><a href="produto.html">Acessórios</a></li>
-        <li class="topo__so-celular"><a href="contato.html">Contato</a></li>
-        <li class="topo__so-celular"><a href="#">Minha conta</a></li>
-      </ul>
-    </nav>
-
+<body class="pagina-compra">
+  <header class="topo topo--compra">
+    <a class="topo__voltar" href="loja.html" aria-label="Voltar à loja"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12H3M10 5l-7 7 7 7"/></svg><span>Voltar<span class="topo__voltar-loja"> à loja</span></span></a>
     <a class="topo__logo" href="index.html" aria-label="VIKTORS, página inicial"><img src="logo-viktors-branco.svg" alt="" width="196" height="19"></a>
-
-    <div class="topo__acoes">
-      <span class="menu topo__contato"><a href="contato.html">Contato</a></span>
-      <!-- TODO: ligar a busca e a conta quando existirem -->
-      <a class="topo__icone" href="#" aria-label="Buscar">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5.5 5.5"/></svg>
-      </a>
-      <a class="topo__icone topo__conta" href="#" aria-label="Minha conta">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="7" r="4.4"/><path d="M3.8 21.5v-1a5.6 5.6 0 0 1 5.6-5.6h5.2a5.6 5.6 0 0 1 5.6 5.6v1"/></svg>
-      </a>
-      <a class="topo__icone topo__sacola" href="carrinho.html" aria-label="Sacola">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4.6 7.5h14.8l1 12.2a1.8 1.8 0 0 1-1.8 1.9H5.4a1.8 1.8 0 0 1-1.8-1.9ZM8.3 10V6a3.7 3.7 0 0 1 7.4 0v4"/></svg>
-        <span class="topo__qtd" hidden></span>
-      </a>
-    </div>
+    <span class="topo__etapa">Checkout</span>
   </header>
 
-  <main>
-    <h1>Finalizar Compra</h1>
+  <main class="compra">
+    <!-- Etapa 1: dados do pedido -->
+    <form class="compra__form" novalidate>
+      <h1 class="compra__titulo">Finalizar compra</h1>
+      <div class="compra__colunas">
+        <div class="compra__quadro">
+          <section class="compra__parte" aria-labelledby="dados-titulo">
+            <h2 id="dados-titulo">Dados pessoais</h2>
+            <div class="compra__linha">
+              <div class="compra__campo">
+                <label for="nome">Nome *</label>
+                <input id="nome" name="nome" type="text" autocomplete="given-name" required>
+              </div>
+              <div class="compra__campo">
+                <label for="sobrenome">Sobrenome *</label>
+                <input id="sobrenome" name="sobrenome" type="text" autocomplete="family-name" required>
+              </div>
+            </div>
+            <div class="compra__linha">
+              <div class="compra__campo">
+                <label for="cpf">CPF *</label>
+                <input id="cpf" name="cpf" type="text" inputmode="numeric" autocomplete="off" placeholder="000.000.000-00" required>
+              </div>
+              <div class="compra__campo">
+                <label for="whatsapp">WhatsApp *</label>
+                <input id="whatsapp" name="whatsapp" type="tel" autocomplete="tel-national" placeholder="(00) 00000-0000" required>
+              </div>
+            </div>
+              <div class="compra__campo">
+                <label for="email">E-mail *</label>
+                <input id="email" name="email" type="email" autocomplete="email" autocapitalize="off" spellcheck="false" required>
+              </div>
+          </section>
 
-    <form action="#" method="post">
-      <fieldset>
-        <legend>Dados Pessoais</legend>
-        <div>
-          <label for="nome">Nome completo:</label>
-          <input type="text" id="nome" name="nome" required>
-        </div>
-        <div>
-          <label for="email">E-mail:</label>
-          <input type="email" id="email" name="email" required>
-        </div>
-        <div>
-          <label for="telefone">Telefone:</label>
-          <input type="tel" id="telefone" name="telefone" required>
-        </div>
-        <div>
-          <label for="cpf">CPF:</label>
-          <input type="text" id="cpf" name="cpf" required>
-        </div>
-      </fieldset>
+          <section class="compra__parte" aria-labelledby="endereco-titulo">
+            <h2 id="endereco-titulo">Endereço de entrega</h2>
+            <div class="compra__cep">
+              <div class="compra__campo">
+                <label for="cep">CEP *</label>
+                <input id="cep" name="cep" type="text" inputmode="numeric" autocomplete="postal-code" maxlength="9" required>
+              </div>
+              <button class="compra__buscar" type="button">Buscar CEP</button>
+            </div>
+            <p class="compra__cep-aviso" role="status"></p>
+            <div class="compra__linha compra__linha--rua">
+              <div class="compra__campo">
+                <label for="endereco">Endereço *</label>
+                <input id="endereco" name="endereco" type="text" autocomplete="address-line1" required>
+              </div>
+              <div class="compra__campo">
+                <label for="numero">Número *</label>
+                <input id="numero" name="numero" type="text" autocomplete="off" required>
+              </div>
+            </div>
+            <div class="compra__linha compra__linha--cidade">
+              <div class="compra__campo">
+                <label for="complemento">Complemento</label>
+                <input id="complemento" name="complemento" type="text" autocomplete="address-line2">
+              </div>
+              <div class="compra__campo">
+                <label for="bairro">Bairro *</label>
+                <input id="bairro" name="bairro" type="text" autocomplete="address-level3" required>
+              </div>
+            </div>
+            <div class="compra__linha compra__linha--cidade">
+              <div class="compra__campo">
+                <label for="cidade">Cidade *</label>
+                <input id="cidade" name="cidade" type="text" autocomplete="address-level2" required>
+              </div>
+              <div class="compra__campo">
+                <label for="estado">Estado *</label>
+                <select id="estado" name="estado" autocomplete="address-level1" required>
+                  <option value="">Selecione o estado</option>
+                  <option value="AC">Acre</option>
+                  <option value="AL">Alagoas</option>
+                  <option value="AP">Amapá</option>
+                  <option value="AM">Amazonas</option>
+                  <option value="BA">Bahia</option>
+                  <option value="CE">Ceará</option>
+                  <option value="DF">Distrito Federal</option>
+                  <option value="ES">Espírito Santo</option>
+                  <option value="GO">Goiás</option>
+                  <option value="MA">Maranhão</option>
+                  <option value="MT">Mato Grosso</option>
+                  <option value="MS">Mato Grosso do Sul</option>
+                  <option value="MG">Minas Gerais</option>
+                  <option value="PA">Pará</option>
+                  <option value="PB">Paraíba</option>
+                  <option value="PR">Paraná</option>
+                  <option value="PE">Pernambuco</option>
+                  <option value="PI">Piauí</option>
+                  <option value="RJ">Rio de Janeiro</option>
+                  <option value="RN">Rio Grande do Norte</option>
+                  <option value="RS">Rio Grande do Sul</option>
+                  <option value="RO">Rondônia</option>
+                  <option value="RR">Roraima</option>
+                  <option value="SC">Santa Catarina</option>
+                  <option value="SP">São Paulo</option>
+                  <option value="SE">Sergipe</option>
+                  <option value="TO">Tocantins</option>
+                </select>
+              </div>
+            </div>
+          </section>
 
-      <fieldset>
-        <legend>Endereço de Entrega</legend>
-        <div>
-          <label for="cep">CEP:</label>
-          <input type="text" id="cep" name="cep" required>
-        </div>
-        <div>
-          <label for="endereco">Rua / Avenida:</label>
-          <input type="text" id="endereco" name="endereco" required>
-        </div>
-        <div>
-          <label for="numero">Número:</label>
-          <input type="text" id="numero" name="numero" required>
-        </div>
-        <div>
-          <label for="complemento">Complemento:</label>
-          <input type="text" id="complemento" name="complemento">
-        </div>
-        <div>
-          <label for="bairro">Bairro:</label>
-          <input type="text" id="bairro" name="bairro" required>
-        </div>
-        <div>
-          <label for="cidade">Cidade:</label>
-          <input type="text" id="cidade" name="cidade" required>
-        </div>
-        <div>
-          <label for="estado">Estado:</label>
-          <input type="text" id="estado" name="estado" required>
-        </div>
-      </fieldset>
-
-      <fieldset>
-        <legend>Forma de Entrega</legend>
-        <div>
-          <input type="radio" id="frete-padrao" name="entrega" value="padrao" checked>
-          <label for="frete-padrao">Entrega padrão - R$ 0,00</label>
-        </div>
-        <div>
-          <input type="radio" id="frete-expresso" name="entrega" value="expresso">
-          <label for="frete-expresso">Entrega expressa - R$ 0,00</label>
-        </div>
-      </fieldset>
-
-      <fieldset>
-        <legend>Forma de Pagamento</legend>
-        <div>
-          <input type="radio" id="pag-cartao" name="pagamento" value="cartao" checked>
-          <label for="pag-cartao">Cartão de crédito</label>
-        </div>
-        <div>
-          <input type="radio" id="pag-pix" name="pagamento" value="pix">
-          <label for="pag-pix">Pix</label>
-        </div>
-        <div>
-          <input type="radio" id="pag-boleto" name="pagamento" value="boleto">
-          <label for="pag-boleto">Boleto bancário</label>
+          <section class="compra__parte" aria-labelledby="pagamento-titulo">
+            <h2 id="pagamento-titulo">Pagamento</h2>
+            <label class="compra__pix">
+              <input type="radio" name="pagamento" value="pix" checked>
+              <svg width="36" height="36" viewBox="0 0 36 36" fill="currentColor" aria-hidden="true"><g transform="rotate(45 18 18)"><rect x="6" y="6" width="11.2" height="11.2" rx="2.6"/><rect x="18.8" y="6" width="11.2" height="11.2" rx="2.6"/><rect x="6" y="18.8" width="11.2" height="11.2" rx="2.6"/><rect x="18.8" y="18.8" width="11.2" height="11.2" rx="2.6"/></g></svg>
+              <span><strong>Pix</strong><small>Pague com QR Code ou Pix Copia e Cola.</small></span>
+            </label>
+            <div class="compra__linha compra__linha--pagador">
+              <div class="compra__campo">
+                <label for="cpf-pagador">CPF do pagador *</label>
+                <input id="cpf-pagador" name="cpf-pagador" type="text" inputmode="numeric" autocomplete="off" placeholder="000.000.000-00" required>
+              </div>
+              <label class="compra__mesmo"><input type="checkbox" id="mesmo-cpf"> Usar o mesmo CPF dos dados pessoais</label>
+            </div>
+          </section>
         </div>
 
-        <div>
-          <label for="cartao-numero">Número do cartão:</label>
-          <input type="text" id="cartao-numero" name="cartao-numero">
-        </div>
-        <div>
-          <label for="cartao-nome">Nome no cartão:</label>
-          <input type="text" id="cartao-nome" name="cartao-nome">
-        </div>
-        <div>
-          <label for="cartao-validade">Validade (MM/AA):</label>
-          <input type="text" id="cartao-validade" name="cartao-validade">
-        </div>
-        <div>
-          <label for="cartao-cvv">CVV:</label>
-          <input type="text" id="cartao-cvv" name="cartao-cvv">
-        </div>
-      </fieldset>
-
-      <button type="submit">Confirmar pedido</button>
+        <aside class="compra__quadro compra__resumo" aria-labelledby="resumo-titulo">
+          <h2 id="resumo-titulo">Resumo do pedido</h2>
+          <ul class="compra__itens"></ul>
+          <p class="compra__vazia" hidden>Sua sacola está vazia. <a href="loja.html">Ver os produtos</a></p>
+          <dl class="compra__valores">
+            <div><dt>Subtotal</dt><dd data-valor="subtotal"></dd></div>
+            <div><dt>Frete</dt><dd data-valor="frete">A calcular</dd></div>
+            <div class="compra__total"><dt>Total</dt><dd data-valor="total"></dd></div>
+          </dl>
+          <button class="compra__gerar" type="submit">Gerar Pix <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18M14 5l7 7-7 7"/></svg></button>
+          <p class="compra__nota" role="status">Informe o CEP para calcular o frete.</p>
+          <p class="compra__conta">Ao gerar o Pix, criamos sua conta com estes dados para você acompanhar o pedido. Veja a <a href="privacidade.html" target="_blank">Política de privacidade</a>.</p>
+        </aside>
+      </div>
     </form>
 
-    <aside aria-labelledby="resumo-checkout-titulo">
-      <h2 id="resumo-checkout-titulo">Resumo do Pedido</h2>
-      <ul>
-        <li>Produto 1 (1x) - R$ 0,00</li>
-        <li>Produto 2 (1x) - R$ 0,00</li>
-      </ul>
-      <dl>
-        <dt>Subtotal</dt>
-        <dd>R$ 0,00</dd>
-        <dt>Frete</dt>
-        <dd>R$ 0,00</dd>
-        <dt>Total</dt>
-        <dd>R$ 0,00</dd>
-      </dl>
-      <p><a href="carrinho.html">Voltar ao carrinho</a></p>
-    </aside>
+    <!-- Etapa 2: Pix gerado -->
+    <section class="compra__pago" aria-labelledby="pix-titulo" hidden>
+      <h1 class="compra__titulo" id="pix-titulo" tabindex="-1">Pague com Pix</h1>
+      <div class="compra__pix-colunas">
+        <div class="compra__qr" role="img" aria-label="QR Code do Pix"></div>
+        <div class="compra__pix-dados">
+          <p class="compra__pedido">Pedido <strong data-pix="numero"></strong></p>
+          <p class="compra__pix-valor" data-pix="valor"></p>
+          <p class="compra__pix-frete">Só as peças. O frete é combinado à parte.</p>
+
+          <label class="compra__rotulo" for="pix-codigo">Pix Copia e Cola</label>
+          <textarea id="pix-codigo" rows="3" readonly spellcheck="false"></textarea>
+          <button class="compra__gerar compra__copiar" type="button" data-copiar="codigo">Copiar código Pix</button>
+
+          <p class="compra__rotulo">Ou pague pela chave Pix</p>
+          <div class="compra__chave">
+            <span data-pix="chave"></span>
+            <button class="compra__copiar" type="button" data-copiar="chave">Copiar chave</button>
+          </div>
+          <p class="compra__apoio">Pela chave, digite você mesmo o valor do pedido.</p>
+          <p class="compra__aviso" role="status"></p>
+        </div>
+      </div>
+      <ol class="compra__passos">
+        <li>Abra o aplicativo do seu banco e entre em Pix.</li>
+        <li>Leia o QR Code ou cole o código copiado.</li>
+        <li>Confira o valor e conclua o pagamento.</li>
+        <li class="compra__passo-final">Guarde o comprovante com o número do pedido.</li>
+      </ol>
+      <div class="compra__acoes">
+        <a class="compra__gerar compra__enviar" target="_blank" rel="noopener" hidden>Já paguei, enviar pedido no WhatsApp</a>
+        <a class="compra__gerar compra__acompanhar" hidden>Acompanhar meu pedido</a>
+        <button class="compra__corrigir" type="button">Voltar e corrigir os dados</button>
+      </div>
+    </section>
   </main>
 
   <footer class="rodape">
@@ -192,23 +219,31 @@
         <nav aria-labelledby="rodape-loja-titulo">
           <h2 class="rodape__titulo" id="rodape-loja-titulo">Loja</h2>
           <ul class="rodape__lista">
-            <li><a href="produto.html">Jaquetas</a></li>
-            <li><a href="produto.html">Moletom</a></li>
-            <li><a href="produto.html">Regatas</a></li>
-            <li><a href="produto.html">Camisas</a></li>
-            <li><a href="produto.html">Bermudas</a></li>
+            <li><a href="loja.html?categoria=jaquetas">Jaquetas</a></li>
+            <li><a href="loja.html?categoria=moletom">Moletom</a></li>
+            <li><a href="loja.html?categoria=regatas">Regatas</a></li>
+            <li><a href="loja.html?categoria=camisas">Camisas</a></li>
+            <li><a href="loja.html?categoria=bermudas">Bermudas</a></li>
+            <li><a href="loja.html?categoria=calcas">Calças</a></li>
           </ul>
         </nav>
 
         <nav aria-labelledby="rodape-ajuda-titulo">
           <h2 class="rodape__titulo" id="rodape-ajuda-titulo">Ajuda</h2>
           <ul class="rodape__lista">
-            <li><a href="contato.html#faq-titulo">Dúvidas frequentes</a></li>
-            <li><a href="contato.html#faq-titulo">Trocas e devoluções</a></li>
-            <!-- TODO: criar as páginas de rastreio e de história da marca -->
-            <li><a href="#">Rastrear pedido</a></li>
+            <li><a href="contato.html#duvidas">Dúvidas frequentes</a></li>
+            <li><a href="conta.html#pedidos">Rastrear pedido</a></li>
             <li><a href="contato.html">Fale com a gente</a></li>
-            <li><a href="#">Nossa história</a></li>
+            <li><a href="sobre.html">Nossa história</a></li>
+          </ul>
+        </nav>
+
+        <nav aria-labelledby="rodape-politicas-titulo">
+          <h2 class="rodape__titulo" id="rodape-politicas-titulo">Políticas</h2>
+          <ul class="rodape__lista">
+            <li><a href="trocas.html">Trocas e devoluções</a></li>
+            <li><a href="entrega.html">Entrega e frete</a></li>
+            <li><a href="privacidade.html">Privacidade</a></li>
           </ul>
         </nav>
 
@@ -236,5 +271,6 @@
       </div>
     </div>
   </footer>
+  <noscript><p>Ative o JavaScript do navegador para finalizar a compra.</p></noscript>
 </body>
 </html>
