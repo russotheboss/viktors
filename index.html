@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Início - VIKTORS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,400;0,500;0,600;0,700;0,800;1,800&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="topo">
+    <button class="topo__abrir" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu-principal">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+
+    <nav class="menu topo__menu" id="menu-principal" aria-label="Menu principal">
+      <ul>
+        <!-- TODO: criar a página de looks -->
+        <li><a href="index.html#colecao">Loja</a></li>
+        <li><a href="index.html#colecao">Coleção</a></li>
+        <li><a href="#">Looks</a></li>
+        <li><a href="produto.html">Acessórios</a></li>
+        <li class="topo__so-celular"><a href="contato.html">Contato</a></li>
+        <li class="topo__so-celular"><a href="#">Minha conta</a></li>
+      </ul>
+    </nav>
+
+    <a class="topo__logo" href="index.html" aria-label="VIKTORS, página inicial"><img src="logo-viktors-branco.svg" alt="" width="196" height="19"></a>
+
+    <div class="topo__acoes">
+      <span class="menu topo__contato"><a href="contato.html">Contato</a></span>
+      <!-- TODO: ligar a busca e a conta quando existirem -->
+      <a class="topo__icone" href="#" aria-label="Buscar">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5.5 5.5"/></svg>
+      </a>
+      <a class="topo__icone topo__conta" href="#" aria-label="Minha conta">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="7" r="4.4"/><path d="M3.8 21.5v-1a5.6 5.6 0 0 1 5.6-5.6h5.2a5.6 5.6 0 0 1 5.6 5.6v1"/></svg>
+      </a>
+      <a class="topo__icone topo__sacola" href="carrinho.html" aria-label="Sacola">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4.6 7.5h14.8l1 12.2a1.8 1.8 0 0 1-1.8 1.9H5.4a1.8 1.8 0 0 1-1.8-1.9ZM8.3 10V6a3.7 3.7 0 0 1 7.4 0v4"/></svg>
+        <span class="topo__qtd" hidden></span>
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-titulo">
+      <div class="hero__fundo" aria-hidden="true">
+        <picture class="hero__banner hero__banner--ativo" data-produto="no-risk">
+          <source media="(max-width: 699px)" srcset="imagens/banner-no-risk-celular.webp" width="1080" height="941">
+          <img src="imagens/banner-no-risk.webp" alt="" width="1960" height="941" fetchpriority="high">
+        </picture>
+        <picture class="hero__banner" data-produto="garfield">
+          <source media="(max-width: 699px)" srcset="imagens/banner-garfield-celular.webp" width="1080" height="941">
+          <img src="imagens/banner-garfield.webp" alt="" width="1960" height="941" fetchpriority="low">
+        </picture>
+        <picture class="hero__banner" data-produto="homem-aranha">
+          <source media="(max-width: 699px)" srcset="imagens/banner-homem-aranha-celular.webp" width="1080" height="941">
+          <img src="imagens/banner-homem-aranha.webp" alt="" width="1960" height="941" fetchpriority="low">
+        </picture>
+      </div>
+
+      <form class="hero__compra" action="carrinho.html">
+        <div class="hero__textos">
+          <p class="hero__tipo">Camiseta oversized</p>
+          <h1 class="hero__titulo" id="hero-titulo">No Risk<br>No Gain</h1>
+        </div>
+        <p class="hero__frase">Estilo urbano, atitude em cada detalhe.</p>
+
+        <fieldset class="hero__tamanhos">
+          <legend>Tamanho</legend>
+          <div class="hero__opcoes">
+            <label><input type="radio" name="tamanho" value="P"><span>P</span></label>
+            <label><input type="radio" name="tamanho" value="M"><span>M</span></label>
+            <label><input type="radio" name="tamanho" value="G"><span>G</span></label>
+          </div>
+        </fieldset>
+
+        <button class="hero__adicionar" type="submit">
+          <span class="hero__rotulo"><strong>Adicionar</strong> · <span class="hero__preco">R$ 147,00</span></span>
+          <span class="hero__seta" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 11h17M13.5 5l6 6-6 6"/></svg>
+          </span>
+        </button>
+        <p class="hero__aviso" role="status"></p>
+
+        <a class="hero__detalhes" href="produto.html"><span>Ver detalhes da peça</span>
+          <svg width="20" height="20" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 11h17M13.5 5l6 6-6 6"/></svg>
+        </a>
+      </form>
+
+      <fieldset class="hero__produtos">
+        <legend>Escolha a peça</legend>
+        <label class="hero__card">
+          <input type="radio" name="produto" value="no-risk" data-nome="No Risk No Gain" data-titulo="No Risk|No Gain" data-preco="147.00" data-link="produto.html?p=no-risk" checked>
+          <img src="imagens/produto-no-risk.webp" alt="" width="252" height="240">
+          <span class="hero__card-texto"><strong>No Risk No Gain</strong> <span>R$ 147,00</span></span>
+          <svg class="hero__check" viewBox="0 0 30 30" fill="none" aria-hidden="true"><circle cx="15" cy="15" r="15" fill="#111214"/><path d="m9.5 15.4 3.8 3.8 7.4-8" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </label>
+        <label class="hero__card">
+          <input type="radio" name="produto" value="garfield" data-nome="Garfield" data-titulo="Garfield" data-preco="147.00" data-link="produto.html?p=garfield">
+          <img src="imagens/produto-garfield.webp" alt="" width="252" height="240">
+          <span class="hero__card-texto"><strong>Garfield</strong> <span>R$ 147,00</span></span>
+          <svg class="hero__check" viewBox="0 0 30 30" fill="none" aria-hidden="true"><circle cx="15" cy="15" r="15" fill="#111214"/><path d="m9.5 15.4 3.8 3.8 7.4-8" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </label>
+        <label class="hero__card">
+          <input type="radio" name="produto" value="homem-aranha" data-nome="Homem-Aranha" data-titulo="Homem-|Aranha" data-preco="147.00" data-link="produto.html?p=homem-aranha">
+          <img src="imagens/produto-homem-aranha.webp" alt="" width="252" height="240">
+          <span class="hero__card-texto"><strong>Homem-Aranha</strong> <span>R$ 147,00</span></span>
+          <svg class="hero__check" viewBox="0 0 30 30" fill="none" aria-hidden="true"><circle cx="15" cy="15" r="15" fill="#111214"/><path d="m9.5 15.4 3.8 3.8 7.4-8" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </label>
+      </fieldset>
+    </section>
+
+    <section class="colecao" id="colecao" aria-labelledby="colecao-titulo">
+      <div class="colecao__cabecalho">
+        <h2 class="colecao__titulo" id="colecao-titulo">Nova coleção</h2>
+        <!-- TODO: apontar para a página com todos os produtos quando ela existir -->
+        <a class="colecao__tudo" href="#colecao">Ver tudo</a>
+      </div>
+
+      <ul class="colecao__lista">
+        <li class="colecao__banner">
+          <a href="produto.html?p=no-risk">
+            <img src="imagens/mini-banner-no-risk.webp" alt="" width="1400" height="1024" loading="lazy">
+            <span class="colecao__banner-texto">
+              <strong>No Risk<br>No Gain</strong>
+              <span class="colecao__comprar">Comprar · R$ 147,00
+                <svg width="9" height="14" viewBox="0 0 9 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m1.5 1.5 5.5 5.5L1.5 12.5"/></svg>
+              </span>
+            </span>
+          </a>
+        </li>
+        <li class="colecao__card" data-id="no-risk">
+          <div class="colecao__foto">
+            <a href="produto.html?p=no-risk" tabindex="-1" aria-hidden="true"><img src="imagens/card-no-risk.webp" alt="" width="540" height="720" loading="lazy"></a>
+            <button class="colecao__favorito" type="button" data-id="no-risk" aria-pressed="false" aria-label="Favoritar No Risk No Gain">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5C5.5 16 2.5 12.6 2.5 8.8A5 5 0 0 1 12 6.7A5 5 0 0 1 21.5 8.8C21.5 12.6 18.5 16 12 20.5Z"/></svg>
+            </button>
+            <div class="colecao__adicionar">
+              <p>Adicionar · escolha o tamanho</p>
+              <button type="button" value="P" aria-label="Adicionar No Risk No Gain, tamanho P">P</button>
+              <button type="button" value="M" aria-label="Adicionar No Risk No Gain, tamanho M">M</button>
+              <button type="button" value="G" aria-label="Adicionar No Risk No Gain, tamanho G">G</button>
+            </div>
+          </div>
+          <a class="colecao__nome" href="produto.html?p=no-risk"><strong>No Risk No Gain</strong> <span>R$ 147,00</span> <small>Camiseta oversized</small></a>
+        </li>
+        <li class="colecao__card" data-id="garfield">
+          <div class="colecao__foto">
+            <a href="produto.html?p=garfield" tabindex="-1" aria-hidden="true"><img src="imagens/card-garfield.webp" alt="" width="540" height="720" loading="lazy"></a>
+            <button class="colecao__favorito" type="button" data-id="garfield" aria-pressed="false" aria-label="Favoritar Garfield">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5C5.5 16 2.5 12.6 2.5 8.8A5 5 0 0 1 12 6.7A5 5 0 0 1 21.5 8.8C21.5 12.6 18.5 16 12 20.5Z"/></svg>
+            </button>
+            <div class="colecao__adicionar">
+              <p>Adicionar · escolha o tamanho</p>
+              <button type="button" value="P" aria-label="Adicionar Garfield, tamanho P">P</button>
+              <button type="button" value="M" aria-label="Adicionar Garfield, tamanho M">M</button>
+              <button type="button" value="G" aria-label="Adicionar Garfield, tamanho G">G</button>
+            </div>
+          </div>
+          <a class="colecao__nome" href="produto.html?p=garfield"><strong>Garfield</strong> <span>R$ 147,00</span> <small>Camiseta oversized</small></a>
+        </li>
+        <li class="colecao__card" data-id="homem-aranha">
+          <div class="colecao__foto">
+            <a href="produto.html?p=homem-aranha" tabindex="-1" aria-hidden="true"><img src="imagens/card-homem-aranha.webp" alt="" width="540" height="720" loading="lazy"></a>
+            <button class="colecao__favorito" type="button" data-id="homem-aranha" aria-pressed="false" aria-label="Favoritar Homem-Aranha">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5C5.5 16 2.5 12.6 2.5 8.8A5 5 0 0 1 12 6.7A5 5 0 0 1 21.5 8.8C21.5 12.6 18.5 16 12 20.5Z"/></svg>
+            </button>
+            <div class="colecao__adicionar">
+              <p>Adicionar · escolha o tamanho</p>
+              <button type="button" value="P" aria-label="Adicionar Homem-Aranha, tamanho P">P</button>
+              <button type="button" value="M" aria-label="Adicionar Homem-Aranha, tamanho M">M</button>
+              <button type="button" value="G" aria-label="Adicionar Homem-Aranha, tamanho G">G</button>
+            </div>
+          </div>
+          <a class="colecao__nome" href="produto.html?p=homem-aranha"><strong>Homem-Aranha</strong> <span>R$ 147,00</span> <small>Camiseta oversized</small></a>
+        </li>
+        <li class="colecao__card" data-id="snoop-dogg">
+          <div class="colecao__foto">
+            <a href="produto.html?p=snoop-dogg" tabindex="-1" aria-hidden="true"><img src="imagens/card-snoop-dogg.webp" alt="" width="540" height="720" loading="lazy"></a>
+            <button class="colecao__favorito" type="button" data-id="snoop-dogg" aria-pressed="false" aria-label="Favoritar Snoop Dogg">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5C5.5 16 2.5 12.6 2.5 8.8A5 5 0 0 1 12 6.7A5 5 0 0 1 21.5 8.8C21.5 12.6 18.5 16 12 20.5Z"/></svg>
+            </button>
+            <div class="colecao__adicionar">
+              <p>Adicionar · escolha o tamanho</p>
+              <button type="button" value="P" aria-label="Adicionar Snoop Dogg, tamanho P">P</button>
+              <button type="button" value="M" aria-label="Adicionar Snoop Dogg, tamanho M">M</button>
+              <button type="button" value="G" aria-label="Adicionar Snoop Dogg, tamanho G">G</button>
+            </div>
+          </div>
+          <a class="colecao__nome" href="produto.html?p=snoop-dogg"><strong>Snoop Dogg</strong> <span>R$ 147,00</span> <small>Camiseta oversized</small></a>
+        </li>
+        <li class="colecao__card" data-id="sabotage">
+          <div class="colecao__foto">
+            <a href="produto.html?p=sabotage" tabindex="-1" aria-hidden="true"><img src="imagens/card-sabotage.webp" alt="" width="540" height="720" loading="lazy"></a>
+            <button class="colecao__favorito" type="button" data-id="sabotage" aria-pressed="false" aria-label="Favoritar Sabotage">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5C5.5 16 2.5 12.6 2.5 8.8A5 5 0 0 1 12 6.7A5 5 0 0 1 21.5 8.8C21.5 12.6 18.5 16 12 20.5Z"/></svg>
+            </button>
+            <div class="colecao__adicionar">
+              <p>Adicionar · escolha o tamanho</p>
+              <button type="button" value="P" aria-label="Adicionar Sabotage, tamanho P">P</button>
+              <button type="button" value="M" aria-label="Adicionar Sabotage, tamanho M">M</button>
+              <button type="button" value="G" aria-label="Adicionar Sabotage, tamanho G">G</button>
+            </div>
+          </div>
+          <a class="colecao__nome" href="produto.html?p=sabotage"><strong>Sabotage</strong> <span>R$ 147,00</span> <small>Camiseta oversized</small></a>
+        </li>
+        <li class="colecao__card" data-id="bart">
+          <div class="colecao__foto">
+            <a href="produto.html?p=bart" tabindex="-1" aria-hidden="true"><img src="imagens/card-bart.webp" alt="" width="540" height="720" loading="lazy"></a>
+            <button class="colecao__favorito" type="button" data-id="bart" aria-pressed="false" aria-label="Favoritar Bart">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5C5.5 16 2.5 12.6 2.5 8.8A5 5 0 0 1 12 6.7A5 5 0 0 1 21.5 8.8C21.5 12.6 18.5 16 12 20.5Z"/></svg>
+            </button>
+            <div class="colecao__adicionar">
+              <p>Adicionar · escolha o tamanho</p>
+              <button type="button" value="P" aria-label="Adicionar Bart, tamanho P">P</button>
+              <button type="button" value="M" aria-label="Adicionar Bart, tamanho M">M</button>
+              <button type="button" value="G" aria-label="Adicionar Bart, tamanho G">G</button>
+            </div>
+          </div>
+          <a class="colecao__nome" href="produto.html?p=bart"><strong>Bart</strong> <span>R$ 147,00</span> <small>Camiseta oversized</small></a>
+        </li>
+        <li class="colecao__card" data-id="harry-potter">
+          <div class="colecao__foto">
+            <a href="produto.html?p=harry-potter" tabindex="-1" aria-hidden="true"><img src="imagens/card-harry-potter.webp" alt="" width="540" height="720" loading="lazy"></a>
+            <button class="colecao__favorito" type="button" data-id="harry-potter" aria-pressed="false" aria-label="Favoritar Harry Potter">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5C5.5 16 2.5 12.6 2.5 8.8A5 5 0 0 1 12 6.7A5 5 0 0 1 21.5 8.8C21.5 12.6 18.5 16 12 20.5Z"/></svg>
+            </button>
+            <div class="colecao__adicionar">
+              <p>Adicionar · escolha o tamanho</p>
+              <button type="button" value="P" aria-label="Adicionar Harry Potter, tamanho P">P</button>
+              <button type="button" value="M" aria-label="Adicionar Harry Potter, tamanho M">M</button>
+              <button type="button" value="G" aria-label="Adicionar Harry Potter, tamanho G">G</button>
+            </div>
+          </div>
+          <a class="colecao__nome" href="produto.html?p=harry-potter"><strong>Harry Potter</strong> <span>R$ 147,00</span> <small>Camiseta oversized</small></a>
+        </li>
+        <li class="colecao__card" data-id="lisa">
+          <div class="colecao__foto">
+            <a href="produto.html?p=lisa" tabindex="-1" aria-hidden="true"><img src="imagens/card-lisa.webp" alt="" width="540" height="720" loading="lazy"></a>
+            <button class="colecao__favorito" type="button" data-id="lisa" aria-pressed="false" aria-label="Favoritar Lisa">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5C5.5 16 2.5 12.6 2.5 8.8A5 5 0 0 1 12 6.7A5 5 0 0 1 21.5 8.8C21.5 12.6 18.5 16 12 20.5Z"/></svg>
+            </button>
+            <div class="colecao__adicionar">
+              <p>Adicionar · escolha o tamanho</p>
+              <button type="button" value="P" aria-label="Adicionar Lisa, tamanho P">P</button>
+              <button type="button" value="M" aria-label="Adicionar Lisa, tamanho M">M</button>
+              <button type="button" value="G" aria-label="Adicionar Lisa, tamanho G">G</button>
+            </div>
+          </div>
+          <a class="colecao__nome" href="produto.html?p=lisa"><strong>Lisa</strong> <span>R$ 147,00</span> <small>Camiseta oversized</small></a>
+        </li>
+        <li class="colecao__card" data-id="my-melody">
+          <div class="colecao__foto">
+            <a href="produto.html?p=my-melody" tabindex="-1" aria-hidden="true"><img src="imagens/card-my-melody.webp" alt="" width="540" height="720" loading="lazy"></a>
+            <button class="colecao__favorito" type="button" data-id="my-melody" aria-pressed="false" aria-label="Favoritar My Melody">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5C5.5 16 2.5 12.6 2.5 8.8A5 5 0 0 1 12 6.7A5 5 0 0 1 21.5 8.8C21.5 12.6 18.5 16 12 20.5Z"/></svg>
+            </button>
+            <div class="colecao__adicionar">
+              <a class="colecao__personalizar" href="produto.html?p=my-melody" aria-label="Personalizar My Melody com foto">Personalizar com foto</a>
+            </div>
+          </div>
+          <a class="colecao__nome" href="produto.html?p=my-melody"><strong>My Melody</strong> <span>R$ 147,00</span> <small>Personalizada</small></a>
+        </li>
+      </ul>
+      <p class="colecao__aviso" role="status"></p>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <div class="rodape__conteudo">
+      <img class="rodape__logo rodape__logo--topo" src="logo-viktors.svg" alt="" width="219" height="27">
+
+      <div class="rodape__topo">
+        <section class="rodape__newsletter" aria-labelledby="rodape-newsletter-titulo">
+          <h2 class="rodape__chamada" id="rodape-newsletter-titulo">Saiba antes<br>de todo mundo.</h2>
+          <p class="rodape__apoio">Receba em primeira mão os próximos drops da VIKTORS.</p>
+          <form class="rodape__form" action="#" method="post">
+            <div class="rodape__campo">
+              <input type="email" name="email" placeholder="Seu e-mail" aria-label="Seu e-mail" autocomplete="email" autocapitalize="off" autocorrect="off" spellcheck="false" required>
+            </div>
+            <button type="submit">
+              Assinar
+              <span class="rodape__seta" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M4 16 15 5M6 4.5h9.5V14"/></svg>
+              </span>
+            </button>
+          </form>
+        </section>
+
+        <nav aria-labelledby="rodape-loja-titulo">
+          <h2 class="rodape__titulo" id="rodape-loja-titulo">Loja</h2>
+          <ul class="rodape__lista">
+            <li><a href="produto.html">Jaquetas</a></li>
+            <li><a href="produto.html">Moletom</a></li>
+            <li><a href="produto.html">Regatas</a></li>
+            <li><a href="produto.html">Camisas</a></li>
+            <li><a href="produto.html">Bermudas</a></li>
+          </ul>
+        </nav>
+
+        <nav aria-labelledby="rodape-ajuda-titulo">
+          <h2 class="rodape__titulo" id="rodape-ajuda-titulo">Ajuda</h2>
+          <ul class="rodape__lista">
+            <li><a href="contato.html#faq-titulo">Dúvidas frequentes</a></li>
+            <li><a href="contato.html#faq-titulo">Trocas e devoluções</a></li>
+            <!-- TODO: criar as páginas de rastreio e de história da marca -->
+            <li><a href="#">Rastrear pedido</a></li>
+            <li><a href="contato.html">Fale com a gente</a></li>
+            <li><a href="#">Nossa história</a></li>
+          </ul>
+        </nav>
+
+        <section class="rodape__atendimento" aria-labelledby="rodape-atendimento-titulo">
+          <h2 class="rodape__titulo" id="rodape-atendimento-titulo">Atendimento</h2>
+          <p class="rodape__horario">Segunda a sexta, das 9h às 18h</p>
+          <!-- TODO: trocar "#" pelos links dos perfis da VIKTORS -->
+          <ul class="rodape__redes">
+            <li><a href="#" aria-label="Instagram">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5.5"/><circle cx="12" cy="12" r="4.6"/><circle cx="17.6" cy="6.4" r="1.3" fill="currentColor" stroke="none"/></svg>
+            </a></li>
+            <li><a href="#" aria-label="TikTok">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" aria-hidden="true"><path d="M14 1.5V16a5 5 0 1 1-5-5M14 2c.4 3.6 3 6 7 6.2"/></svg>
+            </a></li>
+            <li><a href="#" aria-label="YouTube">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5 4h14a4 4 0 0 1 4 4v8a4 4 0 0 1-4 4H5a4 4 0 0 1-4-4V8a4 4 0 0 1 4-4Zm4.8 4.4v7.2L16 12Z"/></svg>
+            </a></li>
+          </ul>
+        </section>
+      </div>
+
+      <div class="rodape__base">
+        <a href="index.html" aria-label="VIKTORS, página inicial"><img class="rodape__logo" src="logo-viktors.svg" alt="" width="219" height="27"></a>
+        <p class="rodape__direitos"><span>&copy; 2026 VIKTORS.</span> <span>Todos os direitos reservados.</span></p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

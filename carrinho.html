@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Carrinho - VIKTORS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="topo">
+    <button class="topo__abrir" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu-principal">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+
+    <nav class="menu topo__menu" id="menu-principal" aria-label="Menu principal">
+      <ul>
+        <!-- TODO: criar a página de looks -->
+        <li><a href="index.html#colecao">Loja</a></li>
+        <li><a href="index.html#colecao">Coleção</a></li>
+        <li><a href="#">Looks</a></li>
+        <li><a href="produto.html">Acessórios</a></li>
+        <li class="topo__so-celular"><a href="contato.html">Contato</a></li>
+        <li class="topo__so-celular"><a href="#">Minha conta</a></li>
+      </ul>
+    </nav>
+
+    <a class="topo__logo" href="index.html" aria-label="VIKTORS, página inicial"><img src="logo-viktors-branco.svg" alt="" width="196" height="19"></a>
+
+    <div class="topo__acoes">
+      <span class="menu topo__contato"><a href="contato.html">Contato</a></span>
+      <!-- TODO: ligar a busca e a conta quando existirem -->
+      <a class="topo__icone" href="#" aria-label="Buscar">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5.5 5.5"/></svg>
+      </a>
+      <a class="topo__icone topo__conta" href="#" aria-label="Minha conta">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="7" r="4.4"/><path d="M3.8 21.5v-1a5.6 5.6 0 0 1 5.6-5.6h5.2a5.6 5.6 0 0 1 5.6 5.6v1"/></svg>
+      </a>
+      <a class="topo__icone topo__sacola" href="carrinho.html" aria-label="Sacola">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4.6 7.5h14.8l1 12.2a1.8 1.8 0 0 1-1.8 1.9H5.4a1.8 1.8 0 0 1-1.8-1.9ZM8.3 10V6a3.7 3.7 0 0 1 7.4 0v4"/></svg>
+        <span class="topo__qtd" hidden></span>
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <h1>Seu Carrinho</h1>
+
+    <section aria-labelledby="itens-carrinho-titulo">
+      <h2 id="itens-carrinho-titulo">Itens</h2>
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Produto</th>
+            <th scope="col">Preço unitário</th>
+            <th scope="col">Quantidade</th>
+            <th scope="col">Subtotal</th>
+            <th scope="col">Ação</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <img src="" alt="Imagem do Produto 1">
+              <a href="produto.html">Nome do Produto 1</a>
+            </td>
+            <td>R$ 0,00</td>
+            <td>
+              <label for="qtd-1">Qtd</label>
+              <input type="number" id="qtd-1" name="qtd-1" value="1" min="1">
+            </td>
+            <td>R$ 0,00</td>
+            <td>
+              <button type="button">Remover</button>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <img src="" alt="Imagem do Produto 2">
+              <a href="produto.html">Nome do Produto 2</a>
+            </td>
+            <td>R$ 0,00</td>
+            <td>
+              <label for="qtd-2">Qtd</label>
+              <input type="number" id="qtd-2" name="qtd-2" value="1" min="1">
+            </td>
+            <td>R$ 0,00</td>
+            <td>
+              <button type="button">Remover</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section aria-labelledby="cupom-titulo">
+      <h2 id="cupom-titulo">Cupom de Desconto</h2>
+      <form action="#" method="post">
+        <label for="cupom">Código do cupom:</label>
+        <input type="text" id="cupom" name="cupom" placeholder="Digite seu cupom">
+        <button type="submit">Aplicar</button>
+      </form>
+    </section>
+
+    <section aria-labelledby="frete-titulo">
+      <h2 id="frete-titulo">Calcular Frete</h2>
+      <form action="#" method="post">
+        <label for="cep">CEP:</label>
+        <input type="text" id="cep" name="cep" placeholder="00000-000">
+        <button type="submit">Calcular</button>
+      </form>
+    </section>
+
+    <aside aria-labelledby="resumo-titulo">
+      <h2 id="resumo-titulo">Resumo do Pedido</h2>
+      <dl>
+        <dt>Subtotal</dt>
+        <dd>R$ 0,00</dd>
+        <dt>Frete</dt>
+        <dd>R$ 0,00</dd>
+        <dt>Desconto</dt>
+        <dd>R$ 0,00</dd>
+        <dt>Total</dt>
+        <dd>R$ 0,00</dd>
+      </dl>
+      <p><a href="checkout.html">Finalizar compra</a></p>
+      <p><a href="index.html">Continuar comprando</a></p>
+    </aside>
+  </main>
+
+  <footer class="rodape">
+    <div class="rodape__conteudo">
+      <img class="rodape__logo rodape__logo--topo" src="logo-viktors.svg" alt="" width="219" height="27">
+
+      <div class="rodape__topo">
+        <section class="rodape__newsletter" aria-labelledby="rodape-newsletter-titulo">
+          <h2 class="rodape__chamada" id="rodape-newsletter-titulo">Saiba antes<br>de todo mundo.</h2>
+          <p class="rodape__apoio">Receba em primeira mão os próximos drops da VIKTORS.</p>
+          <form class="rodape__form" action="#" method="post">
+            <div class="rodape__campo">
+              <input type="email" name="email" placeholder="Seu e-mail" aria-label="Seu e-mail" autocomplete="email" autocapitalize="off" autocorrect="off" spellcheck="false" required>
+            </div>
+            <button type="submit">
+              Assinar
+              <span class="rodape__seta" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M4 16 15 5M6 4.5h9.5V14"/></svg>
+              </span>
+            </button>
+          </form>
+        </section>
+
+        <nav aria-labelledby="rodape-loja-titulo">
+          <h2 class="rodape__titulo" id="rodape-loja-titulo">Loja</h2>
+          <ul class="rodape__lista">
+            <li><a href="produto.html">Jaquetas</a></li>
+            <li><a href="produto.html">Moletom</a></li>
+            <li><a href="produto.html">Regatas</a></li>
+            <li><a href="produto.html">Camisas</a></li>
+            <li><a href="produto.html">Bermudas</a></li>
+          </ul>
+        </nav>
+
+        <nav aria-labelledby="rodape-ajuda-titulo">
+          <h2 class="rodape__titulo" id="rodape-ajuda-titulo">Ajuda</h2>
+          <ul class="rodape__lista">
+            <li><a href="contato.html#faq-titulo">Dúvidas frequentes</a></li>
+            <li><a href="contato.html#faq-titulo">Trocas e devoluções</a></li>
+            <!-- TODO: criar as páginas de rastreio e de história da marca -->
+            <li><a href="#">Rastrear pedido</a></li>
+            <li><a href="contato.html">Fale com a gente</a></li>
+            <li><a href="#">Nossa história</a></li>
+          </ul>
+        </nav>
+
+        <section class="rodape__atendimento" aria-labelledby="rodape-atendimento-titulo">
+          <h2 class="rodape__titulo" id="rodape-atendimento-titulo">Atendimento</h2>
+          <p class="rodape__horario">Segunda a sexta, das 9h às 18h</p>
+          <!-- TODO: trocar "#" pelos links dos perfis da VIKTORS -->
+          <ul class="rodape__redes">
+            <li><a href="#" aria-label="Instagram">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5.5"/><circle cx="12" cy="12" r="4.6"/><circle cx="17.6" cy="6.4" r="1.3" fill="currentColor" stroke="none"/></svg>
+            </a></li>
+            <li><a href="#" aria-label="TikTok">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" aria-hidden="true"><path d="M14 1.5V16a5 5 0 1 1-5-5M14 2c.4 3.6 3 6 7 6.2"/></svg>
+            </a></li>
+            <li><a href="#" aria-label="YouTube">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5 4h14a4 4 0 0 1 4 4v8a4 4 0 0 1-4 4H5a4 4 0 0 1-4-4V8a4 4 0 0 1 4-4Zm4.8 4.4v7.2L16 12Z"/></svg>
+            </a></li>
+          </ul>
+        </section>
+      </div>
+
+      <div class="rodape__base">
+        <a href="index.html" aria-label="VIKTORS, página inicial"><img class="rodape__logo" src="logo-viktors.svg" alt="" width="219" height="27"></a>
+        <p class="rodape__direitos"><span>&copy; 2026 VIKTORS.</span> <span>Todos os direitos reservados.</span></p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
